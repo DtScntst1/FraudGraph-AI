@@ -2,7 +2,7 @@
 
 An enterprise-grade Graph Neural Network (GNN) system designed to detect organized financial fraud rings and money laundering networks in real-time.
 
-![Graph Neural Network Visualization](https://via.placeholder.com/800x400?text=FraudGraph-AI+Visualization)
+![FraudGraph-AI Dashboard](fraudgraph_dashboard.png)
 
 ## 📌 Business Problem
 Traditional tabular machine learning models (like Random Forests or XGBoost) look at individual transactions in isolation. They fail to detect **organized crime** where money moves through complex, multi-layered "fraud rings" (cycles) designed to obscure the source of funds.
@@ -14,6 +14,23 @@ Traditional tabular machine learning models (like Random Forests or XGBoost) loo
 - **Real-Time Force-Directed Visualization:** An interactive 2D/3D React dashboard that visualizes accounts as nodes and transactions as edges. Fraudulent accounts glow red dynamically.
 - **FastAPI Backend:** High-performance REST API serving model predictions and network topology.
 - **Synthetic Financial Graph Generator:** Custom built Erdos-Renyi network generator that injects realistic high-value fraud rings.
+
+## 🏗️ System Architecture Flow
+```mermaid
+graph TD
+    A[Data Generator (Erdos-Renyi + Rings)] -->|nodes.csv, edges.csv| B(PyTorch Geometric)
+    B -->|GraphSAGE Training| C{fraud_gnn.pth}
+    C -->|Inference| D[FastAPI Backend]
+    D -->|/api/graph JSON| E[React Frontend]
+    E -->|ForceGraph2D| F((Interactive UI))
+    
+    style A fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#fff
+    style B fill:#1e293b,stroke:#f43f5e,stroke-width:2px,color:#fff
+    style C fill:#0f172a,stroke:#10b981,stroke-width:2px,color:#fff
+    style D fill:#1e293b,stroke:#34d399,stroke-width:2px,color:#fff
+    style E fill:#1e293b,stroke:#60a5fa,stroke-width:2px,color:#fff
+    style F fill:#0f172a,stroke:#a78bfa,stroke-width:4px,color:#fff
+```
 
 ## 🛠️ Technology Stack
 - **AI & ML:** PyTorch, PyTorch Geometric, Scikit-learn, Pandas, NetworkX

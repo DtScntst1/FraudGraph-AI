@@ -18,11 +18,11 @@ Traditional tabular machine learning models (like Random Forests or XGBoost) loo
 ## 🏗️ System Architecture Flow
 ```mermaid
 graph TD
-    A[Data Generator (Erdos-Renyi + Rings)] -->|nodes.csv, edges.csv| B(PyTorch Geometric)
-    B -->|GraphSAGE Training| C{fraud_gnn.pth}
-    C -->|Inference| D[FastAPI Backend]
-    D -->|/api/graph JSON| E[React Frontend]
-    E -->|ForceGraph2D| F((Interactive UI))
+    A["Data Generator (Erdos-Renyi + Rings)"] -->|nodes.csv, edges.csv| B("PyTorch Geometric")
+    B -->|"GraphSAGE Training"| C{"fraud_gnn.pth"}
+    C -->|"Inference"| D["FastAPI Backend"]
+    D -->|"/api/graph JSON"| E["React Frontend"]
+    E -->|"ForceGraph2D"| F(("Interactive UI"))
     
     style A fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#fff
     style B fill:#1e293b,stroke:#f43f5e,stroke-width:2px,color:#fff
